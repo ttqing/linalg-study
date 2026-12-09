@@ -156,6 +156,11 @@ sup,sub{font-size:.72em}
 .verdict{font-size:15px;font-weight:700;margin:10px 0 4px}
 .verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
 .steps li{margin:5px 0}
+.steps2{margin:8px 0 0}
+.st2{display:flex;gap:8px;margin:6px 0;font-size:14px;line-height:1.8}
+.st2 .num{flex:0 0 20px;color:var(--warm);font-weight:700}
+.st2 span{flex:1;min-width:0}
+.exnote{font-size:12.5px;color:var(--muted);background:#f6f7f9;border-radius:8px;padding:7px 10px;margin:8px 0 4px}
 .prog{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 12px}
 .dot{width:9px;height:9px;border-radius:3px;background:#dfe6ee}
 .dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}.dot.cur{background:var(--accent)}
@@ -877,8 +882,15 @@ function vTplOne(id){
   let h='<div class="card">';
   h+='<div class="row"><span class="pill">'+esc(t.id)+'</span><span class="pill gold">'+(t.min||10)+' 分钟</span><span class="pill">'+esc(plainMath(t.who||''))+'</span></div>';
   h+='<h3>识别信号</h3><ul>'+(t.signals||[]).map(s=>'<li>'+fx(s)+'</li>').join('')+'</ul>';
-  h+='<h3>固定步骤</h3><ol class="steps">'+(t.steps||[]).map(s=>'<li>'+fx(s)+'</li>').join('')+'</ol>';
-  if(t.example)h+='<h3>照做一遍</h3><div class="ex"><div class="q">'+fx(t.example.q)+'</div><ol class="steps">'+(t.example.steps||[]).map(s=>'<li>'+fx(s)+'</li>').join('')+'</ol><div class="ansbox"><div class="k">答案</div>'+fx(t.example.ans)+'</div></div>';
+  h+='<h3>固定步骤<span class="tag">考场照这个顺序写</span></h3><ol class="steps">'+(t.steps||[]).map(s=>'<li>'+fx(String(s).replace(/^第\s*[0-9一二三四五六七八九十]+\s*步[：:、\s]*/,''))+'</li>').join('')+'</ol>';
+  if(t.example){
+    const CIR='①②③④⑤⑥⑦⑧⑨⑩';
+    h+='<h3>照做一遍<span class="tag">同一套步骤，换成具体数字</span></h3><div class="ex">';
+    h+='<div class="q">'+fx(t.example.q)+'</div>';
+    h+='<div class="exnote">下面 ①②③ 是这道例题自己的书写顺序，和上面 1—5 步一一对应，不是接着上面的编号</div>';
+    h+='<div class="steps2">'+(t.example.steps||[]).map((x,i)=>'<div class="st2"><b class="num">'+(CIR[i]||(i+1)+'.')+'</b><span>'+fx(x)+'</span></div>').join('')+'</div>';
+    h+='<div class="ansbox"><div class="k">答案</div>'+fx(t.example.ans)+'</div></div>';
+  }
   h+='<h3>易错</h3>'+(t.errors||[]).map(e=>'<div class="trap">'+fx(e)+'</div>').join('');
   if(t.drill)h+='<div class="small muted" style="margin-top:10px">练习：'+fx(t.drill)+'</div>';
   h+='<div class="row" style="margin-top:14px"><button class="btn pri" style="flex:1" onclick="markTpl(\''+esc(id)+'\')">'+(S.tpl[id]?'再记一遍':'✓ 这个模板我会了')+'</button></div></div>';
