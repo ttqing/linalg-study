@@ -374,7 +374,8 @@ function vHome(){
   let h='';
   h+='<div class="hero"><div style="display:flex;align-items:center;gap:12px">'+
      '<div style="flex:1"><h3>今天也只学 1 小时</h3><div class="m">读完 1 课 + 刷 10 题 + 复盘 1 条，就是合格的一天</div></div>'+ring(n/tot*100,'',n+'/'+tot)+'</div>'+
-     '<div class="m" style="margin-top:10px">今天已学 '+dd.m+' 分钟 · 做题 '+dd.d+' 道 · 微课 '+dd.l+' 课 · 连续 '+streak()+' 天</div>'+timerHTML()+'</div>';
+     '<div class="m" style="margin-top:10px">今天已学 '+dd.m+' 分钟 · 做题 '+dd.d+' 道 · 微课 '+dd.l+' 课 · 连续 '+streak()+' 天</div>'+timerHTML()+
+     '<div class="m" style="margin-top:8px;opacity:.85">全站：'+MODS.length+' 章 · '+totalLessons()+' 节微课 · '+DRILL.reduce((a,g)=>a+(g.items||[]).length,0)+' 题专练 · '+TPLS.length+' 类模板 · '+REALQ.length+' 题真题同型</div></div>';
   h+='<div class="three">'+
      '<div class="step"><div class="n">第 1 段 · 20 分钟</div><div class="t">读一课</div><div class="d">只读一课，读完做下面的自测</div><button class="btn sm gost" style="margin-top:6px" onclick="goNextLesson()">继续</button></div>'+
      '<div class="step"><div class="n">第 2 段 · 25 分钟</div><div class="t">刷计算</div><div class="d">专练里最弱的一组，10 题</div><button class="btn sm gost" style="margin-top:6px" onclick="go(\'#/drill\')">去刷题</button></div>'+
